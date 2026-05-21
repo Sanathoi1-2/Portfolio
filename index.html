@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanathoi Nongthombam | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #030712;
+            --card-bg: #0b1329;
+            --card-border: #1e293b;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --badge-bg: rgba(56, 189, 248, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        /* Profile Picture Style matching the clean, circular look */
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--card-border);
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15);
+        }
+
+        .role-tag {
+            background-color: var(--badge-bg);
+            color: var(--accent-blue);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.05em;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: #000000;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- Section Styling --- */
+        section {
+            margin-bottom: 3.5rem;
+        }
+
+        section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .about-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Grid & Cards Layout --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .grid-2, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: border-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .card i {
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Experience Specific Styles */
+        .exp-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .exp-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .exp-company {
+            color: var(--accent-blue);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .exp-date {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .exp-bullet {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-left: 1.25rem;
+            margin-bottom: 0.4rem;
+        }
+
+        /* Brand Colors for Icons */
+        .fa-c { color: #A8B9CC; }
+        .fa-code { color: #00599C; } 
+        .fa-python { color: #3776AB; }
+        .fa-layer-group { color: #61DAFB; } 
+        .fa-docker { color: #2496ED; }
+        .fa-git-alt { color: #F05032; }
+        .fa-linux { color: #FCC624; }
+        .fa-database { color: #4479A1; } 
+
+        /* --- Projects --- */
+        .project-placeholder {
+            border: 2px dashed var(--card-border);
+            border-radius: 8px;
+            padding: 3rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* --- Footer Styles --- */
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .footer-link {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .copyright {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="hero">
+            <img src="NEWONE.jpeg" alt="Sanathoi Nongthombam" class="profile-img">
+            <br>
+            <span class="role-tag">Aspiring Software Engineer</span>
+            <h1>Sanathoi Nongthombam</h1>
+            <p>Computer Science Engineering student dedicated to writing clean, optimized code and building scalable systems.</p>
+            <div class="cta-buttons">
+                <a href="cv2.pdf" download class="btn btn-primary">Download Resume</a>
+                <a href="#connect" class="btn btn-secondary">Let's Connect</a>
+            </div>
+        </header>
+
+        <section>
+            <h2>About</h2>
+            <p class="about-text">
+                I am a Computer Science Engineering student and an aspiring Software Engineer focused on writing optimized code and building scalable systems. My expertise spans algorithmic problem-solving in C, C++, and Python, alongside full-stack application development using the MERN stack. Driven by software architecture, I actively work with Linux, MySQL, and Docker to engineer clean, reliable solutions from frontend to backend.
+            </p>
+        </section>
+
+        <section>
+            <h2>Skills</h2>
+            <div class="grid-4">
+                <div class="card"><i class="fa-solid fa-c"></i> <span>C</span></div>
+                <div class="card"><i class="fa-solid fa-code"></i> <span>C++</span></div>
+                <div class="card"><i class="fab fa-python"></i> <span>Python</span></div>
+                <div class="card"><i class="fa-solid fa-layer-group"></i> <span>MERN Stack</span></div>
+                <div class="card"><i class="fab fa-docker"></i> <span>Docker</span></div>
+                <div class="card"><i class="fab fa-git-alt"></i> <span>Git</span></div>
+                <div class="card"><i class="fab fa-linux"></i> <span>Linux</span></div>
+                <div class="card"><i class="fa-solid fa-database"></i> <span>MySQL</span></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Experience</h2>
+            
+            <div class="exp-item">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title">Cyber Security Intern</div>
+                        <div class="exp-company">Shadow Fox</div>
+                    </div>
+                    <div class="exp-date">Internship</div>
+                </div>
+                <ul style="list-style-type: disc;">
+                    <li class="exp-bullet">Analyzed live web infrastructure, network traffic, and HTTP request structures using Wireshark to isolate secure transmission methods for authentication credentials.</li>
+                    <li class="exp-bullet">Performed structural network enumeration and targeted port mapping scans via Nmap to build out securely hardened web application architectures.</li>
+                    <li class="exp-bullet">Executed automated payload delivery assertions on login models utilizing Burp Suite Intruder to design secure backend input validation patterns.</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title">Web Development Intern</div>
+                        <div class="exp-company">Redynox</div>
+                    </div>
+                    <div class="exp-date">Internship</div>
+                </div>
+                <ul style="list-style-type: disc;">
+                    <li class="exp-bullet">Engineered accessible multi-page UI layers from scratch applying dynamic semantic markup layouts, CSS Grid layouts, and responsive media rules.</li>
+                    <li class="exp-bullet">Developed programmatic data handling loops on form instances using event intercept methods and modular client input validation logic.</li>
+                    <li class="exp-bullet">Isolated structural edge rendering errors and script context execution failures natively with web runtime monitoring dashboards.</li>
+                    <li class="exp-bullet">Mapped asynchronous information delivery routes between client states and active interfaces utilizing systemic network communication guidelines.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Virtual Simulations</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fa-solid fa-building-columns" style="color: #111827; background: white; border-radius: 3px; padding: 1px;"></i>
+                    <div>
+                        <div style="font-weight: 500;">JPMorgan Chase & Co.</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Software Engineering Simulation</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-chart-line" style="color: #A100FF;"></i>
+                    <div>
+                        <div style="font-weight: 500;">Accenture</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Software Engineering Simulation</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="project-placeholder">
+                <i class="fa-solid fa-laptop-code" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+                Projects are cooking! Coming soon...
+            </div>
+        </section>
+
+        <section>
+            <h2>Coding Profiles</h2>
+            <div class="grid-4">
+                <a href="https://leetcode.com/u/sanathoinongthombam/" target="_blank" class="card"><i class="fa-solid fa-code-branch" style="color: #FFA116;"></i> <span>LeetCode</span></a>
+                <a href="https://codeforces.com/profile/Sanathoi1-2" target="_blank" class="card"><i class="fa-solid fa-chart-simple" style="color: #3B5998;"></i> <span>Codeforces</span></a>
+                <a href="https://www.codechef.com/users/sanathoi_123" target="_blank" class="card"><i class="fa-solid fa-terminal" style="color: #574134;"></i> <span>CodeChef</span></a>
+                <a href="https://www.hackerrank.com/profile/sanathoinongtho2" target="_blank" class="card"><i class="fab fa-hackerrank" style="color: #2EC866;"></i> <span>HackerRank</span></a>
+            </div>
+        </section>
+
+        <section id="connect">
+            <h2>Let's Connect</h2>
+            <div class="grid-2">
+                <a href="https://www.linkedin.com/in/sanathoi-nongthombam/" target="_blank" class="card">
+                    <i class="fab fa-linkedin" style="color: #0A66C2;"></i> <span>LinkedIn</span>
+                </a>
+                <a href="mailto:sanathoinongthombam7@gmail.com" class="card">
+                    <i class="fa-solid fa-envelope" style="color: #EA4335;"></i> <span>sanathoinongthombam7@gmail.com</span>
+                </a>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <a href="cv2.pdf" download class="btn btn-primary">Download Resume</a>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-nav">
+                <a href="https://github.com/Sanathoi1-2" target="_blank" class="footer-link">GitHub</a>
+                <a href="https://www.linkedin.com/in/sanathoi-nongthombam/" target="_blank" class="footer-link">LinkedIn</a>
+                <a href="mailto:sanathoinongthombam7@gmail.com" class="footer-link">Email</a>
+            </div>
+            <p class="copyright">© 2026 Sanathoi Nongthombam • Software Engineer Portfolio</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
