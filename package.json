@@ -1,0 +1,16 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Sanathoi Nongthombam's Portfolio Website",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'Static HTML site - no build required'",
+    "test": "echo 'No tests configured'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sanathoi1-2/Portfolio"
+  },
+  "author": "Sanathoi Nongthombam",
+  "license": "MIT"
+}
